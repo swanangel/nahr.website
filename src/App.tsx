@@ -63,7 +63,7 @@ const ages = [
 ]
 
 const lessons = [
-  { title: 'ليش يصعب نترك التمرير؟', lines: ['المقاطع القصيرة تقدّم جديدًا باستمرار، وهذا ممكن يخلّي التوقف أصعب.', '«تعفّن الدماغ» تعبير شائع، مو تشخيص طبي.'], question: 'هل «تعفّن الدماغ» تشخيص طبي؟', options: ['نعم، تشخيص طبي', 'لا، تعبير شائع'], answer: 1, hint: 'المصطلح وصف دارج، وليس تشخيصًا طبيًا.' },
+  { title: 'ليش يصعب نترك التمرير؟', plainText: true, lines: ['المقاطع القصيرة تقدّم جديدًا باستمرار، وهذا ممكن يخلّي التوقف أصعب.', '«تعفّن الدماغ» تعبير شائع، مو تشخيص طبي.'], question: 'هل «تعفّن الدماغ» تشخيص طبي؟', options: ['نعم، تشخيص طبي', 'لا، تعبير شائع'], answer: 1, hint: 'المصطلح وصف دارج، وليس تشخيصًا طبيًا.' },
   { title: 'خلّي للتصفح نهاية واضحة', lines: ['حدد وقتًا قصيرًا للتصفح قبل ما تفتح التطبيق.', 'سكّر الإشعارات غير الضرورية حتى تقلل المقاطعات.'], question: 'أي خطوة تقلّل المقاطعات؟', options: ['إيقاف التنبيهات غير الضرورية', 'تشغيل كل التنبيهات'], answer: 0, hint: 'تقليل التنبيهات يساعدك على اختيار وقت الرجوع للتطبيق.' },
   { title: 'جرّب مهمة واحدة', lines: ['اختر مهمة واحدة وخلي الموبايل بعيد عنك لخمس دقائق.', 'بعدها لاحظ شنو ساعدك تكمل، بدون ما تحكم على نفسك.'], question: 'شنو الخطوة المقترحة للبدء؟', options: ['فتح عدة تطبيقات', 'اختيار مهمة واحدة'], answer: 1, hint: 'ابدأ بمهمة واحدة ووقت قصير، ثم عدّل التجربة بما يناسبك.' },
 ]
@@ -127,13 +127,13 @@ function Focus() {
   return <section className="rounded-3xl border border-[#d7e2d6] bg-[#e8eee5] p-6 sm:p-8">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
       <span className="font-semibold text-[#315747]">{done ? 'اكتملت الخطوات' : `الخطوة ${step + 1} من ${lessons.length}`}</span>
-      {!done && <button type="button" aria-pressed={bionic} onClick={() => setBionic(!bionic)} className={`min-h-11 rounded-full border border-[#426b58] px-4 text-sm font-semibold ${bionic ? 'bg-[#254d3e] text-white' : 'bg-[#fffdf8]'}`}>القراءة المركّزة: {bionic ? 'مفعّلة' : 'متوقفة'}</button>}
+      {!done && !lesson.plainText && <button type="button" aria-pressed={bionic} onClick={() => setBionic(!bionic)} className={`min-h-11 rounded-full border border-[#426b58] px-4 text-sm font-semibold ${bionic ? 'bg-[#254d3e] text-white' : 'bg-[#fffdf8]'}`}>القراءة المركّزة: {bionic ? 'مفعّلة' : 'متوقفة'}</button>}
     </div>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold sm:text-3xl">{done ? 'خطوة صغيرة، وبداية طيبة' : lesson.title}</h2>
     {done ? <p className="mt-4 text-lg leading-8">كمّلت كل الخطوات! اختَر عادة واحدة من اللي جرّبتها وطبّقها اليوم.</p> :
       <>
         <div className="mt-4 text-lg leading-9">
-          {lesson.lines.map(line => <p key={line}>{bionic ? line.split(' ').map((word, index) => {
+          {lesson.lines.map(line => <p key={line}>{bionic && !lesson.plainText ? line.split(' ').map((word, index) => {
             const split = Math.max(1, Math.ceil(word.length / 3))
             return <span key={index} className="inline-block"><strong>{word.slice(0, split)}</strong>{word.slice(split)}{' '}</span>
           }) : line}</p>)}
