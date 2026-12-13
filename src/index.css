@@ -5,6 +5,13 @@
   --font-sans: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 
+@keyframes answer-confetti {
+  0% { opacity: 0; translate: 0 0; rotate: 0deg; scale: .45; }
+  16% { opacity: 1; }
+  64% { opacity: 1; scale: 1; }
+  100% { opacity: 0; scale: .6; }
+}
+
 @layer base {
   html {
     color: #233f36;
