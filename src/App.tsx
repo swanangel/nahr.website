@@ -71,7 +71,7 @@ const lessons = [
 const primary = 'inline-flex min-h-11 items-center justify-center gap-3 rounded-full bg-[#254d3e] px-6 py-2 text-base font-semibold text-white transition-colors hover:bg-[#173c2e]'
 
 function TypeGreeting() {
-  const words = 'هلا بيك. خذ وقتك، وابدأ من المكان اللي يناسبك.'.split(' ')
+  const words = 'أهلًا بك، خذ نفسًا واشرب بعض الماء، ثم ابدأ من المكان اللي يناسبك.'.split(' ')
   const [shown, setShown] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? words.length : 1)
   useEffect(() => {
     if (shown >= words.length) return
