@@ -204,15 +204,15 @@ export default function App() {
           <p className="mt-1 text-base leading-7 text-[#4e5f54]">اختَر اللي يناسبك، وابدأ بخطوة بسيطة.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
-          {tracks.map(track => <article key={track.id} className={`relative isolate overflow-hidden rounded-[24px] border p-5 sm:p-6 ${track.bg}`}>
+          {tracks.map(track => <a key={track.id} href={`#${track.id}`} aria-labelledby={`${track.id}-card-action`} className={`group relative isolate block overflow-hidden rounded-[24px] border p-5 sm:p-6 ${track.bg}`}>
             <CardArt type={track.id} color={track.art} />
             <div className="relative">
               <span className={`grid size-11 place-items-center rounded-[13px] ${track.tile} ${track.ink}`}><Icon name={track.icon} size={23} /></span>
               <h3 className="mt-3 text-[1.65rem] leading-tight font-bold">{track.title}</h3>
               <p className="mt-2 max-w-[355px] text-base leading-7 text-[#40544a]">{track.desc}</p>
-              <a href={`#${track.id}`} className={`mt-2 inline-flex min-h-11 items-center gap-3 font-bold underline-offset-4 hover:underline ${track.ink}`}>{track.action}<Icon name="arrow" size={19} /></a>
+              <span id={`${track.id}-card-action`} className={`mt-2 inline-flex min-h-11 items-center gap-3 font-bold underline-offset-4 group-hover:underline group-focus-visible:underline ${track.ink}`}>{track.action}<Icon name="arrow" size={19} /></span>
             </div>
-          </article>)}
+          </a>)}
         </div>
       </section>
     </main> : <main className="mx-auto w-full max-w-[850px] grow px-5 py-9 sm:px-8 sm:py-12">
