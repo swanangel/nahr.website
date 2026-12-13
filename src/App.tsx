@@ -223,7 +223,7 @@ export default function App() {
     <footer className="border-t border-[#e6e3d8]">
       <div className="mx-auto flex min-h-[72px] max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-3 text-sm text-[#4e5f54] sm:px-8">
         <span className="inline-flex items-center gap-2 font-bold text-[#315747]"><Icon name="river" size={19} /> نهر</span>
-        <span>مساحة توعوية · بدون حساب أو حفظ تقدّمك</span>
+        <span>مساحة توعوية، بدون حساب أو حفظ أي بيانات. نحن نحترم خصوصيتك.</span>
       </div>
     </footer>
   </div>
