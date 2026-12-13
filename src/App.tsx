@@ -181,6 +181,9 @@ export default function App() {
         </button>
       </div>
     </header>
+    <div className="bg-[#8d3035] px-5 py-2.5 text-center text-sm leading-6 font-semibold text-white sm:text-base">
+      الموقع للتوعية فقط، وليس للتشخيص أو العلاج.
+    </div>
     {page === 'home' ? <main className="mx-auto w-full max-w-[1200px] grow px-5 sm:px-8">
       <section className="grid items-center gap-8 pt-10 pb-10 lg:grid-cols-[1fr_1.04fr] lg:gap-14 lg:pt-12 lg:pb-12">
         <div>
