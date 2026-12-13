@@ -122,9 +122,9 @@ const confetti = [
 ]
 
 function ConfettiBurst() {
-  return <span aria-hidden="true" className="pointer-events-none absolute end-8 top-1/2 z-10 motion-reduce:hidden">
+  return <span aria-hidden="true" className="pointer-events-none absolute top-1/2 left-1/2 z-10 motion-reduce:hidden">
     {confetti.map(({ x, y, spin, color }, index) =>
-      <span key={color + x} className={`absolute top-0 left-0 animate-[answer-confetti_650ms_ease-out_both] ${index % 2 ? 'h-2 w-1 rounded-[1px]' : 'size-1.5 rounded-full'}`} style={{ backgroundColor: color, translate: `${x}px ${y}px`, rotate: `${spin}deg`, animationDelay: `${index * 10}ms` }} />
+      <span key={color + x} className={`absolute -top-0.5 -left-0.5 animate-[answer-confetti_650ms_ease-out_both] ${index % 2 ? 'h-1.5 w-1 rounded-[1px]' : 'size-1 rounded-full'}`} style={{ backgroundColor: color, translate: `${x * 0.65}px ${y * 0.65}px`, rotate: `${spin}deg`, animationDelay: `${index * 10}ms` }} />
     )}
   </span>
 }
@@ -155,9 +155,12 @@ function Focus() {
         <fieldset className="mt-6 rounded-2xl bg-[#faf8f2] px-4 pb-4 sm:px-6">
           <legend className="rounded-full bg-[#d6e4d8] px-4 py-1 text-sm font-bold">نقطة تفتيش الانتباه</legend>
           <p className="my-3 font-semibold">{lesson.question}</p>
-          <div className="grid gap-2">{lesson.options.map((option, index) => <label key={option} className="relative flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-[#abbcaf] ps-3 pe-16 has-checked:border-[#254d3e] has-checked:bg-[#e8eee5]">
-            <input type="radio" className="size-4 shrink-0 accent-[#254d3e]" name="checkpoint" checked={choice === index} onChange={() => setChoice(index)} />{option}
-            {choice === index && index === lesson.answer && <ConfettiBurst />}
+          <div className="grid gap-2">{lesson.options.map((option, index) => <label key={option} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-[#abbcaf] px-3 has-checked:border-[#254d3e] has-checked:bg-[#e8eee5]">
+            <span className="relative grid size-4 shrink-0 place-items-center">
+              <input type="radio" className="size-4 accent-[#254d3e]" name="checkpoint" checked={choice === index} onChange={() => setChoice(index)} />
+              {choice === index && index === lesson.answer && <ConfettiBurst />}
+            </span>
+            {option}
           </label>)}</div>
           <p aria-live="polite" className="mt-3 min-h-7 text-sm leading-7">{choice !== null && (choice === lesson.answer ? `صحيح! ${lesson.hint}` : 'جرّب مرة ثانية، أو ارجع للسطرين بالأعلى.')}</p>
         </fieldset>
