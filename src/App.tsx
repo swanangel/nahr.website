@@ -46,8 +46,8 @@ function Landscape() {
 }
 
 const tracks = [
-  { id: 'support', number: '٠١', title: 'الدعم النفسي', desc: 'مساحة آمنة لفهم مشاعرك والتعامل مع ضغوط الحياة، بخطوات تناسب مرحلتك العمرية.', action: 'ابدأ المسار النفسي', icon: 'leaf', bg: 'bg-[#f5e8df] border-[#ead7cb]', ink: 'text-[#713c2c]', tile: 'bg-[#eed6c6]', art: '#bc7d65' },
-  { id: 'focus', number: '٠٢', title: 'الوعي الرقمي', desc: 'افهم أثر المحتوى السريع على انتباهك، وجرّب عادات بسيطة تساعدك على استعادة تركيزك.', action: 'ابدأ المسار الرقمي', icon: 'brain', bg: 'bg-[#e8eee5] border-[#d7e2d6]', ink: 'text-[#2d5949]', tile: 'bg-[#d6e4d8]', art: '#67937d' },
+  { id: 'support', number: '٠١', title: 'الدعم النفسي', desc: 'مساحة آمنة لفهم مشاعرك والتعامل مع ضغوط الحياة، بخطوات تناسب مرحلتك العمرية.', action: 'استكشف الدعم النفسي', icon: 'leaf', bg: 'bg-[#f5e8df] border-[#ead7cb]', ink: 'text-[#713c2c]', tile: 'bg-[#eed6c6]', art: '#bc7d65' },
+  { id: 'focus', number: '٠٢', title: 'الوعي الرقمي', desc: 'افهم أثر المحتوى السريع على انتباهك، وجرّب عادات بسيطة تساعدك على استعادة تركيزك.', action: 'استكشف الوعي الرقمي', icon: 'brain', bg: 'bg-[#e8eee5] border-[#d7e2d6]', ink: 'text-[#2d5949]', tile: 'bg-[#d6e4d8]', art: '#67937d' },
 ] as const
 
 function CardArt({ type, color }: { type: 'support' | 'focus'; color: string }) {
@@ -126,11 +126,11 @@ function Focus() {
 
   return <section className="rounded-3xl border border-[#d7e2d6] bg-[#e8eee5] p-6 sm:p-8">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <span className="font-semibold text-[#315747]">{done ? 'اكتمل المسار' : `الخطوة ${step + 1} من ${lessons.length}`}</span>
+      <span className="font-semibold text-[#315747]">{done ? 'اكتملت الخطوات' : `الخطوة ${step + 1} من ${lessons.length}`}</span>
       {!done && <button type="button" aria-pressed={bionic} onClick={() => setBionic(!bionic)} className={`min-h-11 rounded-full border border-[#426b58] px-4 text-sm font-semibold ${bionic ? 'bg-[#254d3e] text-white' : 'bg-[#fffdf8]'}`}>القراءة المركّزة: {bionic ? 'مفعّلة' : 'متوقفة'}</button>}
     </div>
     <h2 ref={heading} tabIndex={-1} className="text-2xl font-bold sm:text-3xl">{done ? 'خطوة صغيرة، وبداية طيبة' : lesson.title}</h2>
-    {done ? <p className="mt-4 text-lg leading-8">كمّلت المسار! اختَر عادة واحدة من اللي جرّبتها وطبّقها اليوم.</p> :
+    {done ? <p className="mt-4 text-lg leading-8">كمّلت كل الخطوات! اختَر عادة واحدة من اللي جرّبتها وطبّقها اليوم.</p> :
       <>
         <div className="mt-4 text-lg leading-9">
           {lesson.lines.map(line => <p key={line}>{bionic ? line.split(' ').map((word, index) => {
@@ -147,7 +147,7 @@ function Focus() {
           <p aria-live="polite" className="mt-3 min-h-7 text-sm leading-7">{choice !== null && (choice === lesson.answer ? `صحيح! ${lesson.hint}` : 'جرّب مرة ثانية، أو ارجع للسطرين بالأعلى.')}</p>
         </fieldset>
       </>}
-    <button onClick={next} disabled={!done && choice !== lesson.answer} className={`${primary} mt-5 disabled:cursor-not-allowed disabled:bg-[#d6e4d8] disabled:text-[#465b50]`}>{done ? 'إعادة المسار' : step === lessons.length - 1 ? 'إنهاء المسار' : 'التالي'} <Icon name="arrow" size={18} /></button>
+    <button onClick={next} disabled={!done && choice !== lesson.answer} className={`${primary} mt-5 disabled:cursor-not-allowed disabled:bg-[#d6e4d8] disabled:text-[#465b50]`}>{done ? 'ابدأ من جديد' : step === lessons.length - 1 ? 'إنهاء' : 'التالي'} <Icon name="arrow" size={18} /></button>
   </section>
 }
 
@@ -189,8 +189,8 @@ export default function App() {
         <div>
           <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#d7e2d6] bg-[#edf1e7] px-3.5 py-1.5 text-sm font-semibold text-[#315747]"><Icon name="spark" size={15} /> مساحة للوعي النفسي والرقمي</div>
           <h1 ref={title} tabIndex={-1} className="text-[3rem] leading-[1.14] font-bold tracking-[-0.035em] sm:text-[4rem] xl:text-[4.65rem]">خذ نفس<span className="text-[#9a5239]">،</span><br /><span className="text-[#376650]">وابدأ على مهلك.</span></h1>
-          <p className="mt-5 max-w-[440px] text-lg leading-[1.85] text-[#4e5f54] sm:text-xl">نهر مساحة هادئة تساعدك تفهم مشاعرك وتستعيد تركيزك في عالم سريع. اختَر المسار اللي تحتاجه اليوم.</p>
-          <a href="#tracks" className={`${primary} mt-6`} onClick={(event) => { event.preventDefault(); document.getElementById('tracks')?.focus({ preventScroll: true }); document.getElementById('tracks')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>اكتشف المسارات <span className="-rotate-90"><Icon name="arrow" size={17} /></span></a>
+          <p className="mt-5 max-w-[440px] text-lg leading-[1.85] text-[#4e5f54] sm:text-xl">نهر مساحة هادئة تساعدك تفهم مشاعرك وتستعيد تركيزك في عالم سريع. ابدأ باللي تحتاجه اليوم.</p>
+          <a href="#tracks" className={`${primary} mt-6`} onClick={(event) => { event.preventDefault(); document.getElementById('tracks')?.focus({ preventScroll: true }); document.getElementById('tracks')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>اكتشف الأقسام <span className="-rotate-90"><Icon name="arrow" size={17} /></span></a>
         </div>
         <div className="relative isolate min-h-[245px] overflow-hidden rounded-[26px] border border-[#d4b89b] sm:min-h-[340px] lg:min-h-[366px]">
           <Landscape />
@@ -200,8 +200,8 @@ export default function App() {
 
       <section aria-labelledby="tracks" className="pb-12">
         <div className="mb-5">
-          <h2 id="tracks" tabIndex={-1} className="text-3xl font-bold sm:text-[2.25rem]">اختَر مسارك</h2>
-          <p className="mt-1 text-base leading-7 text-[#4e5f54]">مساران مختلفان، وكل واحد يبدأ بخطوة بسيطة.</p>
+          <h2 id="tracks" tabIndex={-1} className="text-3xl font-bold sm:text-[2.25rem]">من وين تحب تبدأ؟</h2>
+          <p className="mt-1 text-base leading-7 text-[#4e5f54]">اختَر اللي يناسبك، وابدأ بخطوة بسيطة.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 md:gap-5">
           {tracks.map(track => <article key={track.id} className={`relative isolate overflow-hidden rounded-[24px] border p-5 sm:p-6 ${track.bg}`}>
@@ -209,7 +209,7 @@ export default function App() {
             <div className="relative">
               <div className="flex items-center justify-between">
                 <span className={`grid size-11 place-items-center rounded-[13px] ${track.tile} ${track.ink}`}><Icon name={track.icon} size={23} /></span>
-                <span className={`text-sm font-semibold ${track.ink}`}>المسار {track.number}</span>
+                <span className={`text-sm font-semibold ${track.ink}`}>{track.number}</span>
               </div>
               <h3 className="mt-3 text-[1.65rem] leading-tight font-bold">{track.title}</h3>
               <p className="mt-2 max-w-[355px] text-base leading-7 text-[#40544a]">{track.desc}</p>
