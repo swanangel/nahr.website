@@ -46,8 +46,8 @@ function Landscape() {
 }
 
 const tracks = [
-  { id: 'support', number: '٠١', title: 'الدعم النفسي', desc: 'مساحة آمنة لفهم مشاعرك والتعامل مع ضغوط الحياة، بخطوات تناسب مرحلتك العمرية.', action: 'استكشف الدعم النفسي', icon: 'leaf', bg: 'bg-[#f5e8df] border-[#ead7cb]', ink: 'text-[#713c2c]', tile: 'bg-[#eed6c6]', art: '#bc7d65' },
-  { id: 'focus', number: '٠٢', title: 'الوعي الرقمي', desc: 'افهم أثر المحتوى السريع على انتباهك، وجرّب عادات بسيطة تساعدك على استعادة تركيزك.', action: 'استكشف الوعي الرقمي', icon: 'brain', bg: 'bg-[#e8eee5] border-[#d7e2d6]', ink: 'text-[#2d5949]', tile: 'bg-[#d6e4d8]', art: '#67937d' },
+  { id: 'support', title: 'الدعم النفسي', desc: 'مساحة آمنة لفهم مشاعرك والتعامل مع ضغوط الحياة، بخطوات تناسب مرحلتك العمرية.', action: 'استكشف الدعم النفسي', icon: 'leaf', bg: 'bg-[#f5e8df] border-[#ead7cb]', ink: 'text-[#713c2c]', tile: 'bg-[#eed6c6]', art: '#bc7d65' },
+  { id: 'focus', title: 'الوعي الرقمي', desc: 'افهم أثر المحتوى السريع على انتباهك، وجرّب عادات بسيطة تساعدك على استعادة تركيزك.', action: 'استكشف الوعي الرقمي', icon: 'brain', bg: 'bg-[#e8eee5] border-[#d7e2d6]', ink: 'text-[#2d5949]', tile: 'bg-[#d6e4d8]', art: '#67937d' },
 ] as const
 
 function CardArt({ type, color }: { type: 'support' | 'focus'; color: string }) {
@@ -207,10 +207,7 @@ export default function App() {
           {tracks.map(track => <article key={track.id} className={`relative isolate overflow-hidden rounded-[24px] border p-5 sm:p-6 ${track.bg}`}>
             <CardArt type={track.id} color={track.art} />
             <div className="relative">
-              <div className="flex items-center justify-between">
-                <span className={`grid size-11 place-items-center rounded-[13px] ${track.tile} ${track.ink}`}><Icon name={track.icon} size={23} /></span>
-                <span className={`text-sm font-semibold ${track.ink}`}>{track.number}</span>
-              </div>
+              <span className={`grid size-11 place-items-center rounded-[13px] ${track.tile} ${track.ink}`}><Icon name={track.icon} size={23} /></span>
               <h3 className="mt-3 text-[1.65rem] leading-tight font-bold">{track.title}</h3>
               <p className="mt-2 max-w-[355px] text-base leading-7 text-[#40544a]">{track.desc}</p>
               <a href={`#${track.id}`} className={`mt-2 inline-flex min-h-11 items-center gap-3 font-bold underline-offset-4 hover:underline ${track.ink}`}>{track.action}<Icon name="arrow" size={19} /></a>
