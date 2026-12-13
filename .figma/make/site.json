@@ -1,1 +1,10 @@
-{}
+{
+  "description": "A supportive platform offering age-tailored mental wellness guidance and focused reading tools to help users build digital awareness and improve concentration.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
